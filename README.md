@@ -1,4 +1,4 @@
-# Declan — AI Command Center for Data Science & AI Teams
+# Declan — You, but with no overhead.
 
 Declan is a [Claude Code](https://docs.anthropic.com/en/docs/claude-code)-powered command center that gives Data Science & AI teams a single interface for JIRA management, presentation generation, executive communication, requirements gathering, and team memory — all through simple slash commands.
 

@@ -30,6 +30,7 @@ output/*.pdf
 # Input markdown (user-specific, keep demo only)
 input/*.md
 !input/demo.md
+!input/declan-demo.md
 
 # Icon cache
 chubb_icon_cache/
