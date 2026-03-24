@@ -1,0 +1,42 @@
+# Environment & Credentials (NEVER commit these)
+.env
+!.env.example
+*.token
+credentials.json
+
+# Claude Code local/personal settings (differ per user)
+.claude/settings.local.json
+
+# Node.js
+node_modules/
+tools/jira-mcp-node/node_modules/
+tools/jira-mcp-node/dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+tools/slidegod/SG/.venv/
+
+# SlideGod output (generated files)
+tools/slidegod/SG/output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Original zip files (keep tools/, ignore source zips)
+*.zip
+
+# PDF docs (the setup guide PDF, not generated PDFs)
+EMMAN-*.pdf

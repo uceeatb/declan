@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "command": "cmd",
+      "args": ["/c", "set NODE_TLS_REJECT_UNAUTHORIZED=0 && npx -y @modelcontextprotocol/server-atlassian"],
+      "env": {
+        "ATLASSIAN_SITE_URL": "${ATLASSIAN_SITE_URL}",
+        "ATLASSIAN_USER_EMAIL": "${ATLASSIAN_USER_EMAIL}",
+        "ATLASSIAN_API_TOKEN": "${ATLASSIAN_API_TOKEN}",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    },
+    "confluence": {
+      "command": "cmd",
+      "args": ["/c", "set NODE_TLS_REJECT_UNAUTHORIZED=0 && npx -y @modelcontextprotocol/server-confluence"],
+      "env": {
+        "CONFLUENCE_SITE_URL": "${ATLASSIAN_SITE_URL}",
+        "CONFLUENCE_USER_EMAIL": "${ATLASSIAN_USER_EMAIL}",
+        "CONFLUENCE_API_TOKEN": "${ATLASSIAN_API_TOKEN}",
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    },
+    "jira": {
+      "command": "node",
+      "args": ["./tools/jira-mcp-node/dist/index.js"],
+      "env": {
+        "JIRA_BASE_URL": "${ATLASSIAN_SITE_URL}",
+        "JIRA_EMAIL": "${ATLASSIAN_USER_EMAIL}",
+        "JIRA_API_TOKEN": "${ATLASSIAN_API_TOKEN}",
+        "JIRA_API_VERSION": "3"
+      }
+    },
+    "github": {
+      "command": "cmd",
+      "args": ["/c", "npx -y @modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "outlook": {
+      "command": "cmd",
+      "args": ["/c", "npx -y @modelcontextprotocol/server-outlook"],
+      "env": {
+        "OUTLOOK_CLIENT_ID": "${OUTLOOK_CLIENT_ID}",
+        "OUTLOOK_CLIENT_SECRET": "${OUTLOOK_CLIENT_SECRET}",
+        "OUTLOOK_TENANT_ID": "${OUTLOOK_TENANT_ID}"
+      }
+    }
+  }
+}
