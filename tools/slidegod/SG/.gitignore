@@ -26,6 +26,7 @@ Desktop.ini
 output/*.pptx
 output/*.pdf
 !output/demo.pptx
+!output/declan-demo.pptx
 
 # Input markdown (user-specific, keep demo only)
 input/*.md
