@@ -21,8 +21,7 @@ venv/
 *.egg-info/
 tools/slidegod/SG/.venv/
 
-# SlideGod output (generated files)
-tools/slidegod/SG/output/
+# SlideGod output — managed by tools/slidegod/SG/.gitignore
 
 # IDE
 .vscode/
