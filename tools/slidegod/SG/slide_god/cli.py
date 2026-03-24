@@ -29,10 +29,13 @@ def main() -> None:
     # 1. Input file
     md_path = _prompt_input_file()
 
-    # 2. Output format
+    # 2. Reference deck (optional)
+    _prompt_reference_deck()
+
+    # 3. Output format
     fmt = _prompt_output_format()
 
-    # 3. Output name
+    # 4. Output name
     out_name = _prompt_output_name(md_path)
     out_dir = _resolve_output_dir(md_path)
 
@@ -83,6 +86,113 @@ def main() -> None:
     if pdf_path and os.path.exists(pdf_path):
         print(f"  PDF:  {os.path.abspath(pdf_path)}")
     print()
+
+
+def _prompt_reference_deck() -> None:
+    """Ask if the user wants to base the deck on a reference PPTX.
+
+    Lists any .pptx files in the project's ``reference/`` directory.
+    If the user selects one, reads its slide layout names using python-pptx
+    and prints a suggested SlideGod structure they can follow.
+    """
+    root = _project_root()
+    ref_dir = os.path.join(root, "reference")
+
+    pptx_files: list[str] = []
+    if os.path.isdir(ref_dir):
+        pptx_files = sorted(
+            f for f in os.listdir(ref_dir) if f.lower().endswith(".pptx")
+        )
+
+    print()
+    if not pptx_files:
+        ans = input(
+            "Use a reference deck to match its style? "
+            "[y/N — drop a .pptx into reference/ first]: "
+        ).strip().lower()
+        if ans in ("y", "yes"):
+            print(
+                "  No reference decks found in reference/.\n"
+                "  Drop a .pptx file into tools/slidegod/SG/reference/ and re-run."
+            )
+        return
+
+    print("Reference decks available in reference/:")
+    for i, name in enumerate(pptx_files, 1):
+        print(f"  {i}) {name}")
+    print("  0) No reference — start fresh")
+    print()
+
+    while True:
+        raw = input("Use a reference deck? [0 to skip]: ").strip()
+        if raw == "" or raw == "0":
+            return
+        if raw.isdigit():
+            idx = int(raw) - 1
+            if 0 <= idx < len(pptx_files):
+                _show_reference_structure(os.path.join(ref_dir, pptx_files[idx]))
+                return
+        print(f"  Please enter 0–{len(pptx_files)}.")
+
+
+def _show_reference_structure(pptx_path: str) -> None:
+    """Read a reference PPTX and print its slide structure as SlideGod guidance."""
+    try:
+        from pptx import Presentation as PptxPresentation
+        prs = PptxPresentation(pptx_path)
+    except Exception as e:
+        print(f"  Could not read reference deck: {e}")
+        return
+
+    print()
+    print(f"  Reference: {os.path.basename(pptx_path)}")
+    print(f"  {len(prs.slides)} slides — suggested SlideGod structure:")
+    print()
+
+    # Map common PowerPoint layout name fragments to SlideGod layout directives
+    _LAYOUT_MAP = [
+        ("title",       "TITLE PLAIN 01"),
+        ("divider",     "DIVIDER 01"),
+        ("section",     "DIVIDER 01"),
+        ("agenda",      "AGENDA"),
+        ("two col",     "2x COLUMNS 01"),
+        ("2 col",       "2x COLUMNS 01"),
+        ("statement",   "LARGE STATEMENT"),
+        ("call out",    "CALL OUT RIGHT 01"),
+        ("end",         "END SLIDE 01"),
+        ("closing",     "END SLIDE 01"),
+        ("blank",       "BLANK 01"),
+        ("content",     "TITLE + CONTENT 01"),
+    ]
+
+    for i, slide in enumerate(prs.slides, 1):
+        layout_name = slide.slide_layout.name if slide.slide_layout else ""
+        # Try to extract slide title
+        title = ""
+        for shape in slide.shapes:
+            if shape.has_text_frame and shape.shape_id <= 3:
+                t = shape.text_frame.text.strip()
+                if t:
+                    title = t[:60]
+                    break
+
+        # Map layout name to SlideGod equivalent
+        sg_layout = ""
+        layout_lower = layout_name.lower()
+        for fragment, sg in _LAYOUT_MAP:
+            if fragment in layout_lower:
+                sg_layout = sg
+                break
+
+        directive = f"<!-- layout: {sg_layout} -->" if sg_layout else "(auto-detect)"
+        slide_label = f'"{title}"' if title else "(no title)"
+        print(f"    Slide {i:2d}  {directive:<35}  {slide_label}")
+
+    print()
+    print(
+        "  Use these layout directives in your markdown to match the reference structure.\n"
+        "  See SlideGod README for all 63 available layout names.\n"
+    )
 
 
 def _project_root() -> str:
