@@ -9,55 +9,84 @@ layout: TITLE PLAIN 01
 <!-- layout: LARGE STATEMENT -->
 # The Problem
 
-Every sprint, hours go into the *packaging* — writing JIRA tickets, formatting status reports, building decks, tracking down who wrote what and when. **The thinking is yours. The overhead shouldn't be.**
+Every sprint, hours go into the **packaging** — writing JIRA tickets, formatting status reports, building decks, tracking down who wrote what. *The thinking is yours. The overhead shouldn't be.*
 
 ---
 
 <!-- layout: DIVIDER 01 -->
-## What Declan Does
+## How Declan Works
 
-One interface. Nine commands. Every repetitive task, handled.
+One prompt. The right tool. Output delivered.
 
 ---
 
-# Skills at a Glance
+# From Prompt to Output
+
+:::flow
+lightbulb | You Type a Command
+  - Natural language or slash command
+  - Any skill: /jira, /deck, /exec-summary
+->
+gears | Declan Interprets
+  - Reads your active persona
+  - Selects the right tool or MCP server
+->
+rocket | Executes
+  - Creates JIRA tickets, generates decks
+  - Writes summaries, gathers requirements
+->
+document | Output Delivered
+  - Ticket created with ADF formatting
+  - Branded PPTX, exec summary, report
+:::
+
+---
+
+# Nine Skills. Every Repetitive Task Handled.
 
 | Command | What It Does |
 |---------|-------------|
-| `/jira` | Create, update, search, and transition JIRA tickets (39 tools) |
-| `/deck` | Write markdown → get a branded PowerPoint in seconds |
-| `/pdf` | Generate PDF documents from markdown |
-| `/exec-summary` | Turn technical work into executive-ready language |
+| `/jira` | Create, update, search, transition tickets (39 tools) |
+| `/deck` | Write markdown → branded PowerPoint in seconds |
+| `/pdf` | Generate PDF documents |
+| `/exec-summary` | Technical work → executive-ready language |
 | `/requirements` | Structured requirements gathering wizard |
 | `/status-report` | Sprint and project status reports |
 | `/access` | Look up OIM groups for any system or data source |
-| `/history` | Search the team work log by author, skill, or date |
+| `/history` | Search team work log by author, skill, or date |
 | `/log` | Save any output to the shared team log |
 
 ---
 
-# Four Personas. One Tool.
+<!-- layout: DIVIDER 01 -->
+## Personas
+
+Declan adapts to who you are.
+
+---
+
+# Four Roles. One Tool.
 
 :::cards
 data-analytics | Data Scientist {#6526D9}
 - Model docs & experiment tracking
-- Technical JIRA stories
-- Metric-heavy decks
+- Technical JIRA stories with AUC targets
+- Metric-heavy decks for stakeholders
 ---
 gears | Data Engineer {#08ACC4}
 - Pipeline specs & infra tickets
-- ETL documentation
-- Data quality issues
+- ETL documentation & data quality
+- Snowflake, Azure, dbt patterns
 ---
 checklist | Product Manager {#33C69C}
-- User stories & acceptance criteria
-- Roadmaps & stakeholder decks
-- Requirements docs
+- User stories with acceptance criteria
+- Requirements docs & roadmaps
+- Stakeholder presentations
 ---
-chart-up | Executive {#F03C28}
-- Polished summaries
-- Board-ready content
-- KPI dashboards
+insights | Executive {#F03C28}
+- Polished summaries, no jargon
+- Board-ready decks & KPI dashboards
+- Strategic content for leadership
 :::
 
 ---
@@ -65,28 +94,30 @@ chart-up | Executive {#F03C28}
 <!-- layout: DIVIDER 01 -->
 ## Integrations
 
-JIRA, Confluence, GitHub, and a local deck generator — all wired in.
+JIRA, Confluence, GitHub, and a local deck engine — all wired in.
 
 ---
 
-# How Declan Connects
+# How the Integration Stack Works
 
 :::flow
-gears | JIRA & Confluence
+shield | JIRA & Confluence
+  - Your personal API token (HTTPS only)
   - 39 tools: create, update, search, transition
   - Markdown auto-converts to ADF
 ->
 globe | GitHub
+  - Personal Access Token (optional)
   - Repos, PRs, issues, CI status
-  - Optional — add token to .env
 ->
-rocket | SlideGod (Local)
-  - Markdown → branded PPTX
-  - 63 Chubb template layouts
+gears | SlideGod
+  - Runs locally — no cloud upload
+  - Markdown to branded Chubb PPTX
+  - 63 template layouts
 ->
-shield | Your Machine Only
+laptop | Your Machine Only
   - No shared backend
-  - No production access
+  - No production access ever
 :::
 
 ---
@@ -94,7 +125,7 @@ shield | Your Machine Only
 <!-- layout: LARGE STATEMENT -->
 # Security Boundary
 
-Claude only touches what **you explicitly authorize.** No production databases. No internal network. No server access. Just your personal API tokens, stored locally in `.env` — gitignored, never shared.
+Claude only touches what **you explicitly authorise.** No production databases. No internal network. No server access. Your API tokens live in `.env` on your machine — gitignored, never shared, never committed.
 
 ---
 
@@ -107,43 +138,51 @@ Work done. Context kept.
 
 # The Work Log
 
-Every output — JIRA ticket, deck, exec summary — saved with `/log`. Found with `/history`.
-
-- **Who** created it, **what persona** they used, **which skill** produced it
-- Search by author, skill, date, tags, or keyword
-- New team member? Full project history in seconds
-- New sprint? Last sprint's summary in one command
-
-**The team's knowledge persists. Even when people move on.**
+:::flow
+rocket | You Produce Output
+  - JIRA ticket, deck, exec summary
+  - Requirements doc, status report
+->
+history | Save with /log
+  - Author, persona, skill, date
+  - Full output stored in work-log/
+->
+search | Find with /history
+  - Filter by author, skill, tags, date
+  - Full-text search across all entries
+->
+people-group | Team Benefits
+  - New joiner? Full project history instant
+  - New sprint? Last summary in one command
+:::
 
 ---
 
 <!-- layout: DIVIDER 01 -->
-## Get Started in 4 Steps
+## Get Started
 
-Total setup time: ~10 minutes.
+Four steps. Ten minutes. Done.
 
 ---
 
 # Setup
 
 :::flow
-data-transfer | Clone
+download | 1. Clone
   - git clone your-repo declan
   - cd declan
 ->
-rocket | Launch
+rocket | 2. Launch
   - .\\declan.ps1
   - Enter Atlassian email + token
 ->
-gears | Build JIRA Server
+gears | 3. Build JIRA Server
   - cd tools/jira-mcp-node
   - npm install && npm run build
 ->
-document | Run
-  - Type /declan
-  - Pick your persona
-  - Start working
+document | 4. Go
+  - Type /declan in Claude Code
+  - Pick your persona and start
 :::
 
 ---
